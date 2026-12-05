@@ -5,8 +5,9 @@
 	</brief_description>
 	<description>
 		An input event for keys on a keyboard. Supports key presses, key releases and [member echo] events. It can also be received in [method Node._unhandled_key_input].
-		[b]Note:[/b] Events received from the keyboard usually have all properties set. Event mappings should have only one of the [member keycode], [member physical_keycode] or [member unicode] set.
-		When events are compared, properties are checked in the following priority - [member keycode], [member physical_keycode] and [member unicode]. Events with the first matching value will be considered equal.
+		[b]Note:[/b] Events received from the keyboard usually have all properties set. Event mappings should have only one of the [member keycode], [member physical_keycode] or [member key_label] set.
+		When events are compared, only one property is checked: the first of [member keycode], [member physical_keycode] and [member key_label] that is set on the event the comparison is made from, such as the event mapped to an action, or the event [method InputEvent.is_match] is called on. The events are considered equal if the other event has the same value for that property. When [member physical_keycode] is compared and [member location] is not [constant @GlobalScope.KEY_LOCATION_UNSPECIFIED], [member location] must also be the same. [member unicode] is never compared.
+		As a result, the comparison is not symmetric: [code]a.is_match(b)[/code] can return a different result than [code]b.is_match(a)[/code] if the two events have different properties set.
 	</description>
 	<tutorials>
 		<link title="Using InputEvent">$DOCS_URL/tutorials/inputs/inputevent.html</link>
