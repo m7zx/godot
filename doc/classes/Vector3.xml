@@ -375,7 +375,7 @@
 			<param index="0" name="to" type="Vector3" />
 			<param index="1" name="axis" type="Vector3" />
 			<description>
-				Returns the signed angle to the given vector, in radians. The sign of the angle is positive in a counter-clockwise direction and negative in a clockwise direction when viewed from the side specified by the [param axis].
+				Returns the signed angle to the given vector, in radians. The sign of the angle is positive in a counter-clockwise direction and negative in a clockwise direction when viewed from the side specified by the [param axis]. The result ranges from [code]-PI[/code] to [code]PI[/code] (inclusive).
 			</description>
 		</method>
 		<method name="slerp" qualifiers="const" keywords="interpolate">
