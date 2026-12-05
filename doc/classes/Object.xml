@@ -1039,6 +1039,7 @@
 		<constant name="NOTIFICATION_PREDELETE" value="1">
 			Notification received when the object is about to be deleted. Can be used like destructors in object-oriented programming languages.
 			This notification is sent in reversed order.
+			[b]Note:[/b] A [Node] that is still inside the scene tree when it is freed receives this notification before it leaves the tree, that is, before [method Node._exit_tree] is called and [constant Node.NOTIFICATION_EXIT_TREE] is received. Don't free anything here that the node still uses when it exits the tree.
 		</constant>
 		<constant name="NOTIFICATION_EXTENSION_RELOADED" value="2">
 			Notification received when the object finishes hot reloading. This notification is only sent for extensions classes and derived.
