@@ -124,7 +124,7 @@
 		<signal name="peer_disconnected">
 			<param index="0" name="id" type="int" />
 			<description>
-				Emitted when this MultiplayerAPI's [member multiplayer_peer] disconnects from a peer. Clients get notified when other clients disconnect from the same server.
+				Emitted when this MultiplayerAPI's [member multiplayer_peer] disconnects from a peer. Clients get notified when other clients disconnect from the same server. When the server closes the connection or the connection is lost, a client also receives this signal for the server (with ID being 1).
 			</description>
 		</signal>
 		<signal name="server_disconnected">
